@@ -555,14 +555,26 @@ export const skillsPage = {
   title: 'Skills',
   kicker: 'The toolbox',
   lede: { before: 'MERN at the core, Next.js and Python AI tooling around it. ', strong: 'Backend and databases first.' },
-  marquee: ['JavaScript', 'TypeScript', 'Python', 'React', 'Next.js', 'Node.js', 'Django', 'PostgreSQL', 'MongoDB', 'Supabase'],
-  strongest: {
-    index: '(01)',
-    title: 'Strongest',
-    accent: 'at',
-    text: 'Backend and databases are my strongest side: authentication, schemas and APIs. Then I wrap them in frontends that actually move.',
+  ctas: [
+    { label: 'See where I used them', to: '/projects', solid: true },
+    { label: 'Say hello', to: '/contact' },
+  ],
+  // The layered stack on the amber panel, top to bottom.
+  stack: {
+    label: 'How I build, from the database up',
+    layers: [
+      { name: 'Interface', items: ['React', 'Next.js', 'GSAP', 'SCSS'] },
+      { name: 'API & auth', items: ['Node.js', 'Express', 'Django', 'Authentication'], strong: true },
+      { name: 'Data', items: ['PostgreSQL', 'MongoDB', 'Supabase', 'Mongoose'], strong: true },
+    ],
+    plug: { name: 'AI tooling', items: ['LangChain', 'FAISS', 'Groq', 'Gemini'] },
+    strongLabel: 'Strongest',
   },
-  all: { index: '(02)', title: 'Everything', accent: 'I use' },
+  all: {
+    title: 'Everything I use',
+    text: 'The number next to a tool is how many of my projects use it.',
+    learning: 'Learning now',
+  },
   footer: {
     lines: ['Need these', 'on'],
     accent: 'your project?',

@@ -22,9 +22,17 @@ export function intro(root) {
     tl.from('.hero-h .in', { yPercent: 118, duration: 1.1, stagger: 0.09 }, 0.1);
     tl.from(gsap.utils.toArray('.hero-sub, .hero-l .intro-cta > *, .checks li', root), { y: 18, opacity: 0, duration: 0.8, stagger: 0.06, clearProps: 'transform,opacity' }, 0.45);
     tl.from('.hero-r', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut' }, 0);
+  }
+  if (has('.device')) {
     tl.from('.device-top', { y: -24, opacity: 0, duration: 0.8 }, 0.6);
     tl.from('.slip', { yPercent: -101, duration: 1.7, ease: 'steps(18)' }, 1.05);
     tl.from('.slip-stamp', { scale: 1.8, opacity: 0, rotation: -18, duration: 0.5, ease: 'back.out(2.2)' }, 2.75);
+  }
+  // Skills: the stack builds from the database up, then the AI plug slides in.
+  if (has('.stack')) {
+    tl.from(gsap.utils.toArray('.layer', root).reverse(), { y: -40, opacity: 0, duration: 0.7, ease: 'back.out(1.6)', stagger: 0.14 }, 0.6);
+    tl.from('.plug', { x: 40, opacity: 0, duration: 0.7, ease: 'power3.out' }, 1.2);
+    tl.from('.stack-cap', { opacity: 0, duration: 0.6 }, 1.3);
   }
 
   // Inner page heads

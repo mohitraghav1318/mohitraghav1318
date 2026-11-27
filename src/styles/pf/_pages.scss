@@ -150,67 +150,231 @@
     letter-spacing: -0.025em;
     max-width: 1100px;
   }
-  .sk {
-    border-top: 1px solid var(--rule);
-  }
-  .sk-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px clamp(24px, 4vw, 56px);
-    padding: clamp(28px, 4vw, 44px) 0;
-    border-bottom: 1px solid var(--rule);
-    align-items: flex-start;
-  }
-  .sk-l {
-    flex: 0 0 260px;
-    .lbl {
-      color: var(--bone);
-      font-weight: 650;
+  .hero-page {
+    min-height: clamp(560px, calc(86svh - 92px), 760px);
+    .kick {
+      margin-bottom: 20px;
     }
-    p {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.4;
+    .hero-h .dot {
+      color: var(--amber);
     }
   }
-  .sk-r {
-    flex: 1 1 min(520px, 100%);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
+
+  // the layered stack on the amber panel
+  .stack {
+    margin: 0;
+    width: min(580px, 100%);
+  }
+  .stack-cap {
+    margin-bottom: 16px;
+    color: var(--night);
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .stack-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 124px;
+    gap: 12px;
+  }
+  .stack-layers {
+    display: grid;
+    gap: 12px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .sk-w {
-    display: inline-block;
-    max-width: 100%;
+  .layer {
+    padding: 20px 22px;
+    border-radius: 12px;
+    background: var(--slip);
+    color: var(--slip-ink);
+    box-shadow: 0 5px 0 rgba(16, 26, 46, 0.22);
+    p {
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 1.4;
+      opacity: 0.8;
+    }
+    &.strong {
+      background: var(--night);
+      color: var(--bone);
+      box-shadow: 0 5px 0 #070c18;
+      p {
+        opacity: 1;
+        color: var(--steel);
+      }
+    }
+  }
+  .layer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .layer-name {
     font-family: var(--display);
     font-stretch: 82%;
-    font-size: clamp(24px, 3.6vw, 52px);
-    font-weight: 700;
-    letter-spacing: -0.012em;
+    font-weight: 800;
+    font-size: 28px;
+    letter-spacing: -0.01em;
     line-height: 1;
-    padding: 10px clamp(16px, 2vw, 24px) 14px;
+  }
+  .layer-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 0 10px;
+    border: 1.5px solid var(--amber);
+    border-radius: 6px;
+    color: var(--amber);
+    font-size: 13px;
+    font-weight: 650;
+  }
+  // AI plugs into the side of the stack
+  .plug {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 12px;
+    border: 2px dashed rgba(16, 26, 46, 0.45);
+    border-radius: 12px;
+    color: var(--night);
+    text-align: center;
+    .layer-name {
+      font-size: 22px;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.35;
+    }
+  }
+
+  // every group
+  .sk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 1.6vw, 22px);
+  }
+  .sk-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(22px, 2.4vw, 30px);
     border: 1px solid var(--rule);
-    border-radius: 8px;
-    overflow-wrap: anywhere;
-    transition: background 0.25s, color 0.25s, border-color 0.25s;
-    &:hover {
-      background: var(--amber);
+    border-radius: 14px;
+    background: var(--panel);
+    h3 {
+      font-family: var(--display);
+      font-stretch: 82%;
+      font-weight: 800;
+      font-size: clamp(26px, 2.4vw, 34px);
+      letter-spacing: -0.012em;
+      line-height: 1;
+    }
+    > p {
+      margin-top: 10px;
+      color: var(--steel);
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    &.strong {
+      grid-column: span 2;
       border-color: var(--amber);
-      color: var(--night);
+      box-shadow: inset 0 3px 0 var(--amber);
     }
   }
-  @media (max-width: 700px) {
-    .sk-l {
-      flex-basis: 100%;
+  .sk-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: auto 0 0;
+    padding: 24px 0 0;
+    list-style: none;
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 0 12px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background: var(--night);
+      font-size: 15px;
+      font-weight: 550;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .sk-w:hover {
-      transform: none;
+  .tools-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: var(--amber);
+    color: var(--night);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .learning {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+    margin-top: clamp(14px, 1.6vw, 22px);
+    padding: 18px clamp(22px, 2.4vw, 30px);
+    border: 1px dashed var(--steel);
+    border-radius: 14px;
+    font-size: 17px;
+    color: var(--steel);
+  }
+  .learning-l {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--bone);
+    font-weight: 650;
+    i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--steel);
+    }
+  }
+  @media (max-width: 1023.98px) {
+    .sk-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 899.98px) {
+    .hero-page {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 640px) {
+    .sk-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sk-card.strong {
+      grid-column: auto;
+    }
+    .stack-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .plug {
+      text-align: left;
+      flex-direction: row;
+      align-items: baseline;
+      flex-wrap: wrap;
     }
   }
 }
