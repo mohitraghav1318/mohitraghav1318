@@ -1,6 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
 import Line from '../components/pf/Line';
-import Words from '../components/pf/Words';
 import Shot from '../components/pf/Shot';
 import FooterCta from '../components/pf/FooterCta';
 import NotFound from './NotFound';
@@ -127,8 +126,8 @@ function Detail({ project: p }) {
                 </span>
               </div>
               <div className="r">
-                <p className="strong-p">
-                  <Words text={p.overview || p.description} />
+                <p className="strong-p" data-lines="">
+                  {p.overview || p.description}
                 </p>
               </div>
             </div>

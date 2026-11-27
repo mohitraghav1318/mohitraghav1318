@@ -1,23 +1,27 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Nav from './Nav';
+import Boot from './Boot';
+import BackToTop from './BackToTop';
 import useSiteMotion from '../../motion/useSiteMotion';
+import usePageTransitions from '../../motion/transition';
 import { ui } from '../../data/site';
 import '@fontsource-variable/bricolage-grotesque/wght.css';
-import '@fontsource/instrument-serif/400-italic.css';
-import '@fontsource/dm-mono/400.css';
-import '@fontsource/dm-mono/500.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource/jetbrains-mono/800.css';
 import '../../styles/pf/index.scss';
 
-// Shared shell: skip link, cursor, scroll progress bar and nav. Pages render a
-// <main> and their own FooterCta through the outlet.
+// Shared shell: skip link, loader, page-transition wipe, progress bar, nav and
+// back-to-top. Pages render a <main> and their own FooterCta through the outlet.
 export default function Layout() {
   const rootRef = useRef(null);
+  const wipeRef = useRef(null);
   const { pathname, hash } = useLocation();
 
+  // Order matters: the transition hook must cover the page before page motion starts.
+  usePageTransitions(rootRef, wipeRef);
   useSiteMotion(rootRef, pathname);
 
-  // Scope the paper background / smooth scroll to this design only.
   useEffect(() => {
     document.documentElement.classList.add('pf-on');
     return () => document.documentElement.classList.remove('pf-on');
@@ -41,14 +45,16 @@ export default function Layout() {
       <a className="skipl" href="#main">
         {ui.skip}
       </a>
-      <div className="prog" aria-hidden="true" />
-      <div className="cursor" aria-hidden="true">
-        <span className="cursor-label" />
+      <Boot />
+      <div className="wipe" ref={wipeRef} aria-hidden="true">
+        <span className="wipe-t" />
       </div>
+      <div className="prog" aria-hidden="true" />
       <div className="shell">
         <Nav />
       </div>
       <Outlet />
+      <BackToTop />
     </div>
   );
 }

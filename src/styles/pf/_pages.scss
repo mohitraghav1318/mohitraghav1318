@@ -21,13 +21,15 @@
     gap: 40px;
     min-height: 460px;
     padding: clamp(24px, 3vw, 36px);
-    border-radius: 8px;
-    transform-style: preserve-3d;
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+    transition: border-color 0.25s;
     h3 {
-      font-size: clamp(40px, 6vw, 88px);
-      line-height: 0.95;
-      letter-spacing: -0.045em;
-      font-weight: 700;
+      font-family: var(--mono);
+      font-size: clamp(32px, 4.6vw, 64px);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      font-weight: 800;
       overflow-wrap: anywhere;
     }
     p {
@@ -74,11 +76,15 @@
     flex: none;
     transition: transform 0.5s var(--ease-out), background 0.4s, color 0.4s;
   }
+  .pc:hover {
+    border-color: var(--steel);
+  }
   .pc:hover .pc-a,
   .pc:has(.pc-link:focus-visible) .pc-a {
     transform: rotate(-45deg);
-    background: var(--paper);
-    color: var(--ink);
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--night);
   }
   .tgs {
     display: flex;
@@ -93,12 +99,11 @@
     align-items: center;
     min-height: 36px;
     padding: 0 16px;
-    border-radius: 999px;
-    border: 1.5px solid currentColor;
-    font-family: var(--mono);
-    font-size: 12.5px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    color: var(--steel);
+    font-size: 14px;
+    font-weight: 500;
   }
   .pc-acts {
     position: relative;
@@ -113,14 +118,14 @@
     align-items: center;
     min-height: 44px;
     padding: 0 20px;
-    border-radius: 999px;
-    border: 2px solid currentColor;
-    font-weight: 700;
+    border-radius: 6px;
+    border: 1.5px solid currentColor;
+    font-weight: 650;
     font-size: 15px;
-    transition: background 0.3s, color 0.3s;
+    transition: background 0.25s, color 0.25s;
     &:hover {
-      background: var(--paper);
-      color: var(--ink);
+      background: var(--bone);
+      color: var(--night);
     }
     &:focus-visible {
       outline-color: currentColor;
@@ -139,26 +144,27 @@
 
   // ── skills ──
   .strong-p {
-    font-size: clamp(28px, 3.4vw, 48px);
-    line-height: 1.18;
+    font-size: clamp(24px, 3vw, 40px);
+    line-height: 1.25;
     letter-spacing: -0.025em;
     max-width: 1100px;
   }
   .sk {
-    border-top: 2px solid var(--ink);
+    border-top: 1px solid var(--rule);
   }
   .sk-row {
     display: flex;
     flex-wrap: wrap;
     gap: 24px clamp(24px, 4vw, 56px);
     padding: clamp(28px, 4vw, 44px) 0;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
     align-items: flex-start;
   }
   .sk-l {
     flex: 0 0 260px;
     .lbl {
-      color: var(--accent);
+      color: var(--bone);
+      font-weight: 650;
     }
     p {
       margin-top: 12px;
@@ -179,20 +185,20 @@
   .sk-w {
     display: inline-block;
     max-width: 100%;
-    font-size: clamp(30px, 4.6vw, 66px);
+    font-family: var(--mono);
+    font-size: clamp(24px, 3.6vw, 52px);
     font-weight: 700;
     letter-spacing: -0.04em;
     line-height: 1;
     padding: 10px clamp(16px, 2vw, 24px) 14px;
-    border: 2px solid var(--ink);
-    border-radius: 999px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
     overflow-wrap: anywhere;
-    transition: background 0.35s, color 0.35s, transform 0.45s var(--ease-lift), border-color 0.35s;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
     &:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--paper-hi);
-      transform: translateY(-8px) rotate(-2deg);
+      background: var(--amber);
+      border-color: var(--amber);
+      color: var(--night);
     }
   }
   @media (max-width: 700px) {
@@ -210,7 +216,7 @@
 // ── experience ──
 .pf {
   .path {
-    border-top: 2px solid var(--ink);
+    border-top: 1px solid var(--rule);
   }
   .p-row {
     display: flex;
@@ -218,16 +224,16 @@
     gap: 16px 40px;
     align-items: baseline;
     padding: clamp(24px, 3vw, 36px) 0;
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
     transition: padding 0.45s var(--ease-out);
     h3 {
       flex: 1 1 min(380px, 100%);
-      font-size: clamp(28px, 3.4vw, 46px);
+      font-size: clamp(26px, 3vw, 40px);
       letter-spacing: -0.03em;
-      line-height: 1.1;
+      line-height: 1.12;
       font-weight: 700;
       em {
-        color: var(--accent);
+        color: var(--steel);
       }
     }
     p {
@@ -243,7 +249,7 @@
       gap: 6px;
       color: var(--muted);
       .p-when {
-        color: var(--accent);
+        color: var(--bone);
       }
     }
   }
@@ -274,7 +280,8 @@
 // ── project detail ──
 .pf {
   .pd-back {
-    display: inline-flex;
+    display: flex;
+    width: fit-content;
     align-items: center;
     gap: 10px;
     min-height: 44px;
@@ -289,7 +296,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 30px 40px;
-    border-top: 2px solid var(--ink);
+    border-top: 1px solid var(--rule);
     padding-top: 28px;
     margin-top: clamp(40px, 5vw, 64px);
     .lbl {
@@ -327,7 +334,7 @@
     > .l {
       flex: 0 0 200px;
       .lbl {
-        color: var(--accent);
+        color: var(--steel);
       }
     }
     > .r {
@@ -347,8 +354,9 @@
     gap: 40px;
     min-height: 260px;
     padding: clamp(22px, 2.4vw, 30px);
-    border-radius: 8px;
-    background: var(--paper-2);
+    border-radius: 10px;
+    background: var(--panel);
+    border: 1px solid var(--rule);
     .lbl {
       color: var(--muted);
     }
@@ -377,19 +385,10 @@
     align-items: center;
     min-height: 44px;
     padding: 0 22px;
-    border-radius: 999px;
-    border: 2px solid var(--ink);
-    font-family: var(--mono);
-    font-size: 14px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.4s var(--ease-lift);
-    &:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--paper-hi);
-      transform: translateY(-6px);
-    }
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    font-size: 16px;
+    font-weight: 500;
   }
   .pd-shots {
     display: grid;
@@ -407,13 +406,13 @@
     }
   }
   .pd-next {
-    border-top-color: var(--ink);
+    border-top-color: var(--rule);
     .row-t h3 {
       font-size: clamp(40px, 7vw, 104px);
     }
   }
   .pd-next-l {
-    color: var(--accent);
+    color: var(--steel);
   }
   @media (prefers-reduced-motion: reduce) {
     .pd-chip:hover,

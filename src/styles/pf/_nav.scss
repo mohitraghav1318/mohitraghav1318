@@ -2,7 +2,7 @@
 html.pf-on.menu-lock {
   overflow: hidden;
   scrollbar-gutter: stable;
-  background: #1f2b25; // gutter strip matches the overlay (classic scrollbars only)
+  background: #16233d; // gutter strip matches the overlay (classic scrollbars only)
 }
 
 .pf {
@@ -17,8 +17,9 @@ html.pf-on.menu-lock {
     padding: 24px 0;
   }
   .brand {
+    font-family: var(--mono);
     font-weight: 700;
-    font-size: 22px;
+    font-size: 19px;
     letter-spacing: -0.03em;
     min-height: 44px;
     display: inline-flex;
@@ -84,20 +85,15 @@ html.pf-on.menu-lock {
       z-index: 100;
       padding: 6px;
       gap: 12px;
-      border: 1.5px solid var(--ink);
-      border-radius: 999px;
-      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      background: rgba(16, 26, 46, 0.92);
+      backdrop-filter: blur(10px);
     }
     .brand {
       min-height: 44px;
       padding: 0 18px;
-      border-radius: 999px;
-      background: var(--ink);
-      color: var(--paper);
       font-size: 18px;
-      span {
-        color: var(--accent-soft);
-      }
     }
     .menu {
       display: none;
@@ -109,7 +105,7 @@ html.pf-on.menu-lock {
       min-height: 44px;
       padding: 0 16px 0 18px;
       border: 0;
-      border-radius: 999px;
+      border-radius: 6px;
       background: transparent;
       color: var(--ink);
       font: inherit;
@@ -171,7 +167,7 @@ html.pf-on.menu-lock {
       flex-direction: column;
       padding: 100px 16px 28px;
       background: var(--green);
-      color: var(--paper);
+      color: var(--bone);
       overflow-y: auto;
       overscroll-behavior: contain;
       &.open {
@@ -179,7 +175,7 @@ html.pf-on.menu-lock {
       }
       a:focus-visible,
       button:focus-visible {
-        outline-color: var(--paper);
+        outline-color: var(--amber);
       }
     }
     .ov-list {
@@ -200,7 +196,8 @@ html.pf-on.menu-lock {
     }
     .ov-name {
       flex: none;
-      font-weight: 700;
+      font-family: var(--mono);
+      font-weight: 800;
       font-size: clamp(44px, 13vw, 72px);
       letter-spacing: -0.04em;
       line-height: 1;
@@ -234,14 +231,15 @@ html.pf-on.menu-lock {
       min-height: 44px;
       padding: 0 18px;
       border: 1px solid var(--green-line);
-      border-radius: 999px;
+      border-radius: 6px;
       font-size: 15px;
       color: var(--tan);
       i {
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: var(--accent-soft);
+        background: var(--amber);
+        box-shadow: 0 0 0 4px rgba(255, 181, 71, 0.18);
       }
     }
     .ov-mail {

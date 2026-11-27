@@ -1,153 +1,142 @@
-import { useId } from 'react';
 import { Link } from 'react-router-dom';
-import Line from '../components/pf/Line';
-import Words from '../components/pf/Words';
 import Photo from '../components/pf/Photo';
-import FooterCta from '../components/pf/FooterCta';
-import Marquee from '../components/pf/Marquee';
-import { tone } from '../components/pf/tones';
-import useDocumentMeta from '../hooks/useDocumentMeta';
-import { site, home, images, projects, ui } from '../data/site';
-import { kindOf, projectPath, projectSlug } from '../data/projects';
 import Shot from '../components/pf/Shot';
+import FooterCta from '../components/pf/FooterCta';
+import useDocumentMeta from '../hooks/useDocumentMeta';
+import { site, home, images, projects, experience } from '../data/site';
+import { projectPath, projectSlug } from '../data/projects';
 
 export default function Home() {
   useDocumentMeta();
-  const circleId = useId();
   const featured = projects.filter((p) => p.featured).slice(0, home.work.count);
+  const now = experience.filter((e) => !e.hidden);
 
   return (
     <>
-      <div className="peek" aria-hidden="true">
-        {featured.map((p, i) => (
-          <div className="peek-i" key={projectSlug(p)}>
-            {p.img && <Shot src={p.img} alt="" sizes="280px" />}
-            <span className="peek-t" style={{ background: tone(i)[0], color: tone(i)[1] }}>
-              <span>{p.title}</span>
-              <span className="lbl">{kindOf(p)}</span>
-            </span>
-          </div>
-        ))}
-      </div>
-
       <main id="main" tabIndex={-1}>
-      <section className="intro">
-        <div className="shell">
-          <div className="intro-grid">
-            <div className="intro-l">
-              <div className="kick lbl intro-k">
-                <i />
-                <span>{home.kicker}</span>
+        <section className="hero">
+          <div className="shell hero-shell">
+            <h1 className="hero-name" aria-label={site.name}>
+              {home.nameLines.map((line, i) => (
+                <span key={line} aria-hidden="true">
+                  {i > 0 && ' '}
+                  {line}
+                  {i === home.nameLines.length - 1 && <i className="caret" />}
+                </span>
+              ))}
+            </h1>
+            <div className="hero-rule" aria-hidden="true" />
+
+            <div className="hero-row">
+              <div className="frame hero-photo">
+                <Photo image={images.portrait} eager sizes="(max-width: 640px) 112px, 200px" />
               </div>
-                <h1 className="intro-h">
-                  {home.nameLines.map((line, i) => (
-                    <Line key={line}>
-                      {line}
-                      {i === home.nameLines.length - 1 && <span className="dot">.</span>}
-                    </Line>
-                  ))}
-                </h1>
-                <p className="lede">
-                  {home.lead.before}
-                  <b>{home.lead.strong}</b>
-                  {home.lead.after}
-                </p>
+
+              <div className="hero-copy">
+                <p className="hero-role">{home.role}</p>
+                <p className="hero-lead">{home.lead}</p>
                 <div className="intro-cta">
                   {home.ctas.map((c) => (
-                    <Link key={c.to} className={`pill mag ${c.solid ? 'solid' : 'line'}`} to={c.to} data-cursor={c.cursor}>
+                    <Link key={c.to} className={`pill ${c.solid ? 'solid' : 'line'}`} to={c.to}>
                       {c.label}
                     </Link>
                   ))}
                 </div>
-            </div>
-
-            <div className="intro-r">
-              <div className="disc" aria-hidden="true" />
-              <div className="frame photo" data-cursor={ui.cursor.hi}>
-                <div className="par" data-par="5">
-                  <Photo image={images.portrait} eager sizes="(max-width: 900px) 90vw, 470px" />
-                </div>
               </div>
-              <div className="badge" aria-hidden="true">
-                <svg viewBox="0 0 132 132">
-                  <defs>
-                    <path id={circleId} d="M66,66 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0" />
-                  </defs>
-                  <text fontFamily="DM Mono, monospace" fontSize="11.5" letterSpacing="2.6" fill="#EEE8DC">
-                    <textPath href={`#${circleId}`}>{home.badge}</textPath>
-                  </text>
-                </svg>
-                <div className="badge-c" />
+
+              <div className="hero-meta">
+                <p className="status">
+                  <i aria-hidden="true" />
+                  <span>{home.status}</span>
+                </p>
+                <p className="hero-place">Based in {site.location}</p>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <Marquee tags={home.marquee} />
-
-      <section className="sec" id="about">
-        <div className="shell">
-          <div className="sec-top">
-            <span className="lbl">{home.about.index}</span>
-            <h2 className="hd">
-              <Line>{home.about.title}</Line>
-            </h2>
-          </div>
-          <div className="about-wrap">
-            <p className="about-p">
-              <Words text={home.about.text} />
-            </p>
-            <div className="frame about-img" data-reveal="" data-cursor={home.about.imageCursor}>
-              <div className="par" data-par="8">
-                <Photo image={images.laptop} sizes="(max-width: 900px) 90vw, 460px" />
-              </div>
+        <section className="sec tight" id="work" aria-labelledby="work-h">
+          <div className="shell">
+            <div className="sec-top">
+              <h2 className="hd" id="work-h">
+                {home.work.title}
+              </h2>
             </div>
-          </div>
-          <div className="facts">
-            {home.about.facts.map((f) => (
-              <div className="fact rv" key={f.label}>
-                <span className="lbl">{f.label}</span>
-                <p>{f.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="sec" id="work">
-        <div className="shell">
-          <div className="sec-top">
-            <span className="lbl">{home.work.index}</span>
-            <h2 className="hd">
-              <Line>{home.work.title}</Line> <Line><em className="serif">{home.work.accent}</em></Line>
-            </h2>
-          </div>
-          <div className="rows">
-            {featured.map((p, i) => (
-              <Link className="row rv" to={projectPath(p)} key={projectSlug(p)} data-cursor={ui.cursor.open}>
-                <span className="row-n lbl">{String(i + 1).padStart(2, '0')}</span>
-                <div className="row-t">
-                  <h3>{p.title}</h3>
-                  <p>{p.blurb}</p>
-                </div>
-                <span className="row-s lbl">{p.chips.slice(0, 4).join(' · ')}</span>
-                <span className="row-a" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M3 11h16M12 4l7 7-7 7" />
-                  </svg>
-                </span>
+            <ul className="wk-list">
+              {featured.map((p, i) => (
+                <li className="wk rv" key={projectSlug(p)}>
+                  <div className="frame wk-shot">
+                    {p.img && <Shot src={p.img} alt="" sizes="(max-width: 700px) 92vw, 520px" eager={i === 0} />}
+                  </div>
+                  <div>
+                    <h3>
+                      <Link className="wk-link" to={projectPath(p)}>
+                        {p.title}
+                      </Link>
+                    </h3>
+                    <p>{p.blurb}</p>
+                    <ul className="wk-tags" aria-label={`${p.title} stack`}>
+                      {p.chips.slice(0, 4).map((c) => (
+                        <li key={c}>{c}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="more">
+              <Link className="pill line" to="/projects">
+                {home.work.all}
               </Link>
-            ))}
+            </div>
           </div>
-          <div className="more">
-            <Link className="pill line mag" to="/projects" data-cursor="">
-              {home.work.all}
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
 
+        <section className="sec" id="now" aria-labelledby="now-h">
+          <div className="shell">
+            <div className="sec-top">
+              <h2 className="hd" id="now-h">
+                {home.now.title}
+              </h2>
+            </div>
+            <ul className="now">
+              {now.map((e) => (
+                <li className="rv" key={e.role + e.org}>
+                  <span className="now-when">{e.when}</span>
+                  <span className="now-role">
+                    {e.role}, <span>{e.org}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="more">
+              <Link className="pill line" to="/experience">
+                {home.now.all}
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="sec" id="about" aria-labelledby="about-h">
+          <div className="shell">
+            <div className="sec-top">
+              <h2 className="hd" id="about-h">
+                {home.about.title}
+              </h2>
+            </div>
+            <div className="about">
+              <p className="about-p" data-lines="">
+                {home.about.text}
+              </p>
+              <figure className="rv">
+                <div className="frame about-img">
+                  <Photo image={images.laptop} sizes="(max-width: 900px) 92vw, 480px" />
+                </div>
+                <figcaption>{images.laptop.caption}</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
       </main>
 
       <FooterCta cta={home.cta} />

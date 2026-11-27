@@ -93,31 +93,22 @@ export const images = {
 };
 
 export const home = {
-  kicker: 'Full-stack developer · AI/ML · Meerut, India',
-  nameLines: ['Mohit', 'Raghav'],
-  lead: {
-    before: 'I build fast, production-ready web platforms — ',
-    strong: 'databases and auth at the back, motion and detail up front.',
-    after: ' Also known online as Mr. Zero.',
-  },
+  // `boot` is the alias typed on the first-visit loader.
+  boot: 'MR.ZERO',
+  nameLines: ['MOHIT', 'RAGHAV'],
+  role: 'Backend-first full-stack developer.',
+  lead: 'I build fast, production-ready web platforms: databases and auth at the back, motion and detail up front.',
+  status: 'Software development intern at Bexra. Open to projects and internships.',
   ctas: [
-    { label: 'See my work', to: '/projects', cursor: 'Go', solid: true },
-    { label: 'Say hello', to: '/contact', cursor: 'Hi' },
+    { label: 'See my work', to: '/projects', solid: true },
+    { label: 'Say hello', to: '/contact' },
   ],
-  marquee: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Django', 'PostgreSQL', 'MongoDB', 'Supabase', 'GSAP', 'LangChain'],
-  badge: 'MR · MR. ZERO · BUILDS · THINGS ·',
+  work: { title: 'Selected work', all: 'All projects', count: 4 },
+  now: { title: 'Now', all: 'Full experience' },
   about: {
-    index: '(01)',
     title: 'About',
     text: "I'm a B.Tech CSE (AI/ML) student at MIET Meerut who builds full-stack products. Backend and databases are where I'm strongest, but I care just as much about how a page feels when you move through it. MERN at the core, Next.js and Python AI tooling around it.",
-    imageCursor: 'Debugging',
-    facts: [
-      { label: 'Studying', text: 'B.Tech CSE (AI/ML) at MIET Meerut, 2024–2028.' },
-      { label: 'Working', text: 'Software development intern at Bexra, and Technical Head at Intellia Society.' },
-      { label: 'Strongest at', text: 'Backend, databases and authentication — then making the frontend feel alive.' },
-    ],
   },
-  work: { index: '(02)', title: 'Selected', accent: 'work', all: 'All projects', count: 4 },
   cta: {
     lines: ["Let's build", 'something'],
     accent: 'that moves.',
@@ -537,7 +528,7 @@ export const skills = [
 export const skillsPage = {
   title: 'Skills',
   kicker: 'The toolbox',
-  lede: { before: 'MERN at the core, Next.js and Python AI tooling around it. ', strong: 'Hover a skill, it moves.' },
+  lede: { before: 'MERN at the core, Next.js and Python AI tooling around it. ', strong: 'Backend and databases first.' },
   marquee: ['JavaScript', 'TypeScript', 'Python', 'React', 'Next.js', 'Node.js', 'Django', 'PostgreSQL', 'MongoDB', 'Supabase'],
   strongest: {
     index: '(01)',

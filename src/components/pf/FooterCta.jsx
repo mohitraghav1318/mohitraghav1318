@@ -71,7 +71,7 @@ export default function FooterCta({ cta }) {
         </div>
         <div className="foot lbl">
           <span>
-            © {site.year} {site.name} · {site.location}
+            © {site.year} {site.name}, {site.location}
           </span>
           <a href="#top" data-cursor={ui.cursor.up}>
             {ui.backToTop}

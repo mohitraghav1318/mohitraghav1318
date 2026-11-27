@@ -1,6 +1,5 @@
 import PageHead from '../components/pf/PageHead';
 import Line from '../components/pf/Line';
-import Words from '../components/pf/Words';
 import Marquee from '../components/pf/Marquee';
 import FooterCta from '../components/pf/FooterCta';
 import useDocumentMeta from '../hooks/useDocumentMeta';
@@ -23,8 +22,8 @@ export default function Skills() {
                 <Line>{page.strongest.title}</Line> <Line><em className="serif">{page.strongest.accent}</em></Line>
               </h2>
             </div>
-            <p className="strong-p">
-              <Words text={page.strongest.text} />
+            <p className="strong-p" data-lines="">
+              {page.strongest.text}
             </p>
           </div>
         </section>

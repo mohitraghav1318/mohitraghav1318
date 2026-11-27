@@ -1,8 +1,6 @@
-// Flat card colours, cycled by index: [background, text]. Never gradients.
+// Card surfaces, cycled by index: [background, text]. Amber stays reserved for actions.
 export const tones = [
-  ['var(--accent)', 'var(--paper-hi)'],
-  ['var(--green)', 'var(--paper)'],
-  ['var(--tan)', 'var(--ink)'],
-  ['var(--sage)', 'var(--paper-hi)'],
+  ['var(--panel)', 'var(--bone)'],
+  ['var(--panel-2)', 'var(--bone)'],
 ];
 export const tone = (i) => tones[i % tones.length];

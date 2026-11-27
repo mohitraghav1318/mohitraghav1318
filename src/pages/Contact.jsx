@@ -49,7 +49,6 @@ export default function Contact() {
                 </div>
               </div>
               <div className="intro-r">
-                <div className="disc" aria-hidden="true" />
                 <div className="frame photo" data-cursor={images.train.cursor}>
                   <div className="par" data-par="5">
                     <Photo image={images.train} eager sizes="(max-width: 900px) 90vw, 470px" />
