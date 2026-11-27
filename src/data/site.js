@@ -95,15 +95,41 @@ export const images = {
 export const home = {
   // `boot` is the alias typed on the first-visit loader.
   boot: 'MR.ZERO',
-  nameLines: ['MOHIT', 'RAGHAV'],
-  role: 'Backend-first full-stack developer.',
-  lead: 'I build fast, production-ready web platforms: databases and auth at the back, motion and detail up front.',
-  status: 'Software development intern at Bexra. Open to projects and internships.',
+  // Hero (left): headline lines, intro, buttons, checkmarks.
+  headline: ['Backend-first', 'full-stack', 'developer.'],
+  intro: {
+    before: "I'm ",
+    name: 'Mohit Raghav',
+    after: ', a B.Tech CSE (AI/ML) student at MIET Meerut. I build fast, production-ready web platforms: databases and auth at the back, motion and detail up front.',
+  },
   ctas: [
     { label: 'See my work', to: '/projects', solid: true },
     { label: 'Say hello', to: '/contact' },
   ],
-  work: { title: 'Selected work', all: 'All projects', count: 4 },
+  checks: ['Auth, databases and APIs', 'React and Next.js frontends', 'AI tooling with LangChain'],
+  // Hero (right): the status device and the slip it prints.
+  device: 'Open to projects and internships',
+  slip: {
+    title: 'MOHIT RAGHAV',
+    sub: 'AKA MR.ZERO / MEERUT, IN',
+    heading: 'NOW',
+    rows: [
+      ['Bexra', 'Dev intern'],
+      ['Eureka, MIET', 'Tech head'],
+      ['Intellia, MIET', 'Tech head'],
+      ['MIET Meerut', 'B.Tech 2028'],
+    ],
+    strongest: ['STRONGEST AT', 'BACKEND + DB'],
+    projects: 'PROJECTS BUILT', // count comes from the projects list
+    stamp: 'Open to work',
+  },
+  strengths: {
+    title: 'Strongest at the back.',
+    text: 'Backend and databases are my strongest side: authentication, schemas and APIs. Then I wrap them in frontends that actually move.',
+    groups: ['Backend & databases', 'Frontend', 'AI & ML tooling'], // titles from `skills`
+    all: 'See the toolbox',
+  },
+  work: { title: 'Selected work', all: 'All projects', open: 'Case study', count: 4 },
   now: { title: 'Now', all: 'Full experience' },
   about: {
     title: 'About',

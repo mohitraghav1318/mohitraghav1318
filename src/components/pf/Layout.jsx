@@ -6,7 +6,7 @@ import BackToTop from './BackToTop';
 import useSiteMotion from '../../motion/useSiteMotion';
 import usePageTransitions from '../../motion/transition';
 import { ui } from '../../data/site';
-import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource-variable/bricolage-grotesque/standard.css';
 import '@fontsource/jetbrains-mono/700.css';
 import '@fontsource/jetbrains-mono/800.css';
 import '../../styles/pf/index.scss';

@@ -9,6 +9,9 @@
   --steel: #8794ae; // secondary text (5.6:1 on night, 5:1 on panel)
   --rule: #2a3a5c; // hairlines and dividers
   --amber: #ffb547; // the only accent
+  --amber-deep: #c9851c; // pressed edge under amber buttons
+  --slip: #f4efe3; // printed paper on the hero device
+  --slip-ink: #1b2236;
 
   // Legacy names, mapped onto the new palette so inner-page styles keep working.
   --paper: var(--night);
@@ -27,5 +30,7 @@
   --ease-out: cubic-bezier(0.7, 0, 0.2, 1);
   --ease-lift: cubic-bezier(0.2, 0.8, 0.2, 1);
   --font: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  // Display: Bricolage at 78% width, heavy and tight.
+  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 }

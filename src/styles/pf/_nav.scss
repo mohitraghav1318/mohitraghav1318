@@ -64,6 +64,7 @@ html.pf-on.menu-lock {
     }
   }
   .menu .pill {
+    transition: background 0.2s, color 0.2s; // GSAP animates its transform on load
     min-height: 44px;
     padding: 0 22px;
     margin-left: 6px;
@@ -196,10 +197,11 @@ html.pf-on.menu-lock {
     }
     .ov-name {
       flex: none;
-      font-family: var(--mono);
+      font-family: var(--display);
+    font-stretch: 82%;
       font-weight: 800;
       font-size: clamp(44px, 13vw, 72px);
-      letter-spacing: -0.04em;
+      letter-spacing: -0.012em;
       line-height: 1;
     }
     .ov-hint {

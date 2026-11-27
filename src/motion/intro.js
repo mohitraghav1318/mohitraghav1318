@@ -1,6 +1,5 @@
 import { gsap } from './gsap';
 import { whenClear } from './curtain';
-import { typeIn } from './type';
 
 let navIntroPlayed = false; // the nav lives in the layout: animate it on first load only
 
@@ -11,19 +10,21 @@ export function intro(root) {
   const has = (sel) => !!root.querySelector(sel);
   const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
   let dead = false;
-  let name = null;
 
   if (!navIntroPlayed && has('.nav-i')) {
     navIntroPlayed = true;
-    tl.from(gsap.utils.toArray('.nav-i', root), { y: -16, opacity: 0, duration: 0.8, stagger: 0.05 }, 0);
+    tl.from(gsap.utils.toArray('.nav-i', root), { y: -16, opacity: 0, duration: 0.8, stagger: 0.05, clearProps: 'transform,opacity' }, 0);
   }
 
-  // Home hero: the name types out, the rule draws, then the row below rises.
-  const nameEl = root.querySelector('.hero-name');
-  if (nameEl) {
-    tl.from('.hero-rule', { scaleX: 0, transformOrigin: '0 50%', duration: 1.2, ease: 'expo.inOut' }, 0.35);
-    tl.from('.hero-photo', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut' }, 0.6);
-    tl.from(gsap.utils.toArray('.hero-copy > *, .hero-meta > *', root), { y: 20, opacity: 0, duration: 0.8, stagger: 0.07 }, 0.75);
+  // Home hero: headline lines rise, copy follows, the amber panel wipes up and
+  // the device prints its slip (stepped, like a receipt printer), then the stamp lands.
+  if (has('.hero-h')) {
+    tl.from('.hero-h .in', { yPercent: 118, duration: 1.1, stagger: 0.09 }, 0.1);
+    tl.from(gsap.utils.toArray('.hero-sub, .hero-l .intro-cta > *, .checks li', root), { y: 18, opacity: 0, duration: 0.8, stagger: 0.06, clearProps: 'transform,opacity' }, 0.45);
+    tl.from('.hero-r', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut' }, 0);
+    tl.from('.device-top', { y: -24, opacity: 0, duration: 0.8 }, 0.6);
+    tl.from('.slip', { yPercent: -101, duration: 1.7, ease: 'steps(18)' }, 1.05);
+    tl.from('.slip-stamp', { scale: 1.8, opacity: 0, rotation: -18, duration: 0.5, ease: 'back.out(2.2)' }, 2.75);
   }
 
   // Inner page heads
@@ -35,16 +36,11 @@ export function intro(root) {
   if (has('.intro .photo')) tl.from('.intro .photo', { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.3, ease: 'expo.inOut' }, 0.2);
 
   const cancel = whenClear(() => {
-    if (dead) return;
-    tl.play();
-    if (nameEl) {
-      name = typeIn(nameEl, { speed: 0.06, pad: false, onComplete: () => nameEl.classList.add('blink') });
-    }
+    if (!dead) tl.play();
   });
 
   return () => {
     dead = true;
     cancel();
-    name?.kill();
   };
 }

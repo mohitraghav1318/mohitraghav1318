@@ -1,5 +1,4 @@
 import { gsap, ScrollTrigger as ST } from './gsap';
-import { typeIn } from './type';
 import { splitLines } from './lines';
 
 // Scroll-driven behaviour. Hidden start states are set from JS only, so content
@@ -12,16 +11,16 @@ export function scrollEffects(root) {
 
   gsap.to('.prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
 
-  // Section headings type out once, as they enter.
+  // Section headings rise out of their line masks once, as they enter.
   q('.hd').forEach((h) => {
-    ST.create({
-      trigger: h,
-      start: 'top 92%',
-      once: true,
-      onEnter: () => {
-        const s = typeIn(h, { speed: 0.04 });
-        if (s) cleanups.push(() => s.kill());
-      },
+    const lines = h.querySelectorAll('.in');
+    if (!lines.length) return;
+    gsap.from(lines, {
+      yPercent: 118,
+      duration: 1.1,
+      ease: 'expo.out',
+      stagger: 0.08,
+      scrollTrigger: { trigger: h, start: 'top 90%', once: true },
     });
   });
 

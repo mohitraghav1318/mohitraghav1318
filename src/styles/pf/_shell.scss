@@ -113,10 +113,11 @@
     align-items: center;
     gap: 32px;
     padding-right: 32px;
-    font-family: var(--mono);
+    font-family: var(--display);
+    font-stretch: 82%;
     font-size: clamp(26px, 3.4vw, 44px);
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.012em;
     white-space: nowrap;
     i {
       width: 10px;
@@ -145,11 +146,12 @@
     }
   }
   .hd {
-    font-family: var(--mono);
+    font-family: var(--display);
+    font-stretch: 82%;
     font-weight: 800;
-    font-size: clamp(36px, 6vw, 84px);
-    line-height: 1;
-    letter-spacing: -0.05em;
+    font-size: clamp(42px, 6vw, 88px);
+    line-height: 0.95;
+    letter-spacing: -0.012em;
     overflow-wrap: anywhere;
   }
 
@@ -163,8 +165,8 @@
     overflow: hidden;
     border-top: 1px solid var(--rule);
     .hd {
-      font-size: clamp(38px, 7.4vw, 108px);
-      line-height: 0.98;
+      font-size: clamp(46px, 8vw, 120px);
+      line-height: 0.92;
     }
     &.tight {
       margin-top: clamp(24px, 5vw, 60px);
@@ -216,10 +218,11 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    font-family: var(--mono);
+    font-family: var(--display);
+    font-stretch: 82%;
     font-weight: 800;
     font-size: 24px;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.012em;
     line-height: 1.05;
     transition: background 0.3s;
     &:hover {

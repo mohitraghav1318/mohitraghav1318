@@ -102,31 +102,52 @@ html.pf-on {
     }
   }
 
+  // Tactile buttons: a hard bottom edge that presses down on hover/click.
   .pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    min-height: 48px;
+    min-height: 50px;
     padding: 0 24px;
-    border-radius: 6px;
+    border-radius: 8px;
     font-weight: 650;
     font-size: 16px;
-    border: 1.5px solid var(--bone);
-    transition: background 0.25s, color 0.25s, border-color 0.25s;
+    border: 2px solid var(--bone);
+    box-shadow: 0 4px 0 var(--rule);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s, color 0.2s;
+    &:hover {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--rule);
+    }
+    &:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 var(--rule);
+    }
     &.solid {
       background: var(--amber);
       border-color: var(--amber);
       color: var(--night);
+      box-shadow: 0 4px 0 var(--amber-deep);
       &:hover {
-        background: var(--bone);
-        border-color: var(--bone);
+        box-shadow: 0 2px 0 var(--amber-deep);
+      }
+      &:active {
+        box-shadow: 0 0 0 var(--amber-deep);
       }
     }
     &.line:hover {
-      background: var(--bone);
-      color: var(--night);
+      background: var(--panel);
     }
+    svg {
+      flex: none;
+    }
+  }
+  .display {
+    font-family: var(--display);
+    font-stretch: 82%;
+    font-weight: 800;
+    letter-spacing: -0.012em;
   }
 
   @media (max-width: 700px) {
