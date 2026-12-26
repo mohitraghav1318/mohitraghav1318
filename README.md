@@ -1,55 +1,50 @@
-<div align="center">
-  <h1>Hi there 👋, I'm Mohit Raghav (aka Mr. Zero)</h1>
-  
-  [![Typing SVG](https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=500&size=22&pause=1000&color=00D1FF&center=true&vCenter=true&width=600&lines=Full+Stack+Developer;AI+%26+ML+Specialisation;Building+production-ready+web+apps;CS+Undergrad+at+MIET)](https://git.io/typing-svg)
+<a href="https://mohitraghav1318.vercel.app/">
+  <img src="public/images/projects/portfolio.webp" alt="Mohit Raghav's portfolio: I build backends, interfaces and AI tools" width="100%" />
+</a>
 
-  <p><i>"I build things for the web — fast, functional, and production-ready."</i></p>
+# Mohit Raghav
 
-  <br />
+I am a full-stack developer from Meerut, India, and my strongest side is the backend. I am studying B.Tech in Computer Science (AI and ML) at MIET Meerut, class of 2028. Online I also go by Mr. Zero.
 
-  <a href="https://mohitraghav1318.vercel.app/" target="_blank">
-    <img src="https://img.shields.io/badge/Portfolio-252525?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
-  </a>
-  <a href="https://linkedin.com/in/mohitraghav1318" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-  </a>
-  <a href="https://twitter.com/mohitraghav1318" target="_blank">
-    <img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" alt="Twitter" />
-  </a>
-  <a href="mailto:mohitraghav1318@gmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-</div>
+[Portfolio](https://mohitraghav1318.vercel.app/) &nbsp;&nbsp; [LinkedIn](https://linkedin.com/in/mohitraghav1318) &nbsp;&nbsp; [X](https://x.com/mohitraghav1318) &nbsp;&nbsp; [mohitraghav911@gmail.com](mailto:mohitraghav911@gmail.com)
 
-<br/>
+## Now
 
-## 🚀 About Me
+| Role | Where | Since |
+| :-- | :-- | :-- |
+| Software Development Intern | Bexra | August 2026 |
+| Technical Head | [Eureka Society](https://eurekasociety.vercel.app/), MIET | September 2026 |
+| Technical Head | [Intellia Society](https://www.intelliamiet.in/), MIET | August 2025 |
 
-- 🎓 **Education:** CS undergrad at MIET Meerut, specialising in AI & ML.
-- 💻 **Experience:** I've spent the last year building real products, not just learning from tutorials.
-- 🏆 **Recent Highlight:** Built **TRIKON 3.0** end-to-end (hackathon platform for 350+ users with live participant management, bulk email, QR check-in & an AI chatbot named *Trix*).
-- 🌱 **Stack Focus:** Primarily Node.js, Express, and MongoDB on the backend, with React and Next.js on the frontend.
-- 💬 **Ask me about:** Designing APIs, full-stack architecture, integrating LLMs, or debugging production issues at 2am.
-- ⚡ **Fun Fact:** Everything in programming starts at 0, hence the name **Mr. Zero**.
+## Personal projects
 
-## 🛠️ Tech Stack & Tools
+| Project | What it does | Made with |
+| :-- | :-- | :-- |
+| **HikariCV**<br>[Live](https://hikari-cv.vercel.app/), [code](https://github.com/mohitraghav1318/hikaricv-2.0) | Compares your resume with a job description, then gives you likely interview questions and a study plan | React, Express, MongoDB, Gemini |
+| **सखी सेतु (Sakhi Setu)**<br>[Live](https://sakhisetulms.vercel.app/), [code](https://github.com/mohitraghav1318/sakhi-setu) | Free courses in Hindi and a small online shop for women in rural Self Help Groups | Next.js, Express, PostgreSQL, Prisma |
+| **DMS Dictate**<br>[Code](https://github.com/mohitraghav1318/dms-dictate) | Voice typing for the Linux desktop, turned into text on your own computer | QML, Bash, whisper.cpp |
+| **Broke Together**<br>[Live](https://broketogether.vercel.app/), [code](https://github.com/mohitraghav1318/Broke-Together) | A shared notebook for group expenses that works out who owes whom | Next.js, TypeScript, Firebase |
+| **Take Table**<br>[Website](https://taketable.vercel.app/) | A point of sale system for restaurants and cafes that keeps working without internet. In development | Electron |
+| **This portfolio**<br>[Live](https://mohitraghav1318.vercel.app/) | My site, with a private editor behind it. The code is in this repository | Next.js, TypeScript, Supabase |
 
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=js,ts,react,nextjs,nodejs,express,mongodb,postman,tailwind,sass,git,github,vercel,linux&theme=dark" alt="Tech Stack" />
-</p>
+## Freelance
 
-## 📊 GitHub Stats
+| Project | What I did |
+| :-- | :-- |
+| **Digital Lifterz**<br>[Live](https://digital-lifterz.vercel.app/), [code](https://github.com/mohitraghav1318/digital-lifterz) | The website of a marketing agency, with an admin panel for its services |
+| **Gramin Golden**<br>[Live](https://gramingolden.com/) | Razorpay payments and a better interface for an online shop selling sweets, ghee and dairy |
 
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=mohitraghav1318&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117" alt="Mohit's GitHub stats" height="192px" />
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=mohitraghav1318&theme=tokyonight&hide_border=true&background=0D1117" alt="Mohit's GitHub Streak" height="192px" />
-  <br/><br/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=mohitraghav1318&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117" alt="Mohit's Top Languages" width="60%" />
-</div>
+## College societies
 
-<br/>
+| Project | What I did |
+| :-- | :-- |
+| **TRIKON 3.0**<br>[Live](https://www.intelliamiet.in/trikon/trikon2026) | The website, QR passes and bulk mail for a 28-hour hackathon, built alone. Its chatbot, Trix, was built in a team of three |
+| **Eureka Society**<br>[Live](https://eurekasociety.vercel.app/) | The society's site, bulk mail, access roles and audit logs. I guided a junior who built the hiring portal |
+| **Intellia**<br>[Live](https://www.intelliamiet.in/) | The website of the AI and ML society, built with its team |
 
----
-<p align="center">
-  <i><a href="https://mohitraghav1318.vercel.app/">mohitraghav1318.vercel.app</a></i>
-</p>
+## Tools I use
+
+- **Backend:** Node.js, Express, Django, PostgreSQL, MongoDB, Supabase, Firebase
+- **Frontend:** React, Next.js, Vite, GSAP, SCSS
+- **Languages:** JavaScript, TypeScript, Python, Java
+- **AI:** LangChain, FAISS, Groq, Gemini
