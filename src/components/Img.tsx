@@ -8,10 +8,10 @@ function cloudinary({ src, width }: ImageLoaderProps) {
   return src.replace('/image/upload/', `/image/upload/f_auto,q_auto,c_limit,w_${width}/`);
 }
 
-type Props = { pic: Picture; alt: string; sizes: string; cover?: boolean; eager?: boolean; soon?: boolean; position?: string };
+type Props = { pic: Picture; alt: string; sizes: string; cover?: boolean; eager?: boolean; soon?: boolean; sharp?: boolean; position?: string };
 
 // A picture with a skeleton in its place until it has loaded. The space is reserved, so nothing jumps.
-export function Img({ pic, alt, sizes, cover, eager, soon, position }: Props) {
+export function Img({ pic, alt, sizes, cover, eager, soon, sharp, position }: Props) {
   const [ready, setReady] = useState(false);
   // a picture from the cache can finish before React starts listening
   const ref = useCallback((el: HTMLImageElement | null) => { if (el?.complete && el.naturalWidth) setReady(true); }, []);
@@ -21,6 +21,7 @@ export function Img({ pic, alt, sizes, cover, eager, soon, position }: Props) {
       <Image
         ref={ref} src={pic.src} alt={alt} sizes={sizes} {...size}
         loader={pic.src.startsWith('https://res.cloudinary.com/') ? cloudinary : undefined}
+        quality={sharp ? 95 : undefined}
         // `soon`: covered pictures that must be ready before someone points at them
         preload={eager} loading={soon ? 'eager' : undefined} fetchPriority={soon ? 'low' : undefined}
         style={position ? { objectPosition: position } : undefined}
