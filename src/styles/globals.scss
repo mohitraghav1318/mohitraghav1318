@@ -158,22 +158,57 @@ button.more:hover { color: var(--teal); }
 
 // ---------- home
 .home {
+  // the photo starts just before the R of the name and fills the rest of the screen
+  --edge: calc(var(--side) + var(--col) - 19px);
   position: relative; display: flex; flex-direction: column; min-height: max(620px, 100svh);
+  .nav { left: var(--side); right: calc(100% - var(--edge)); padding-right: 0; gap: 0 clamp(12px, 1.9vw, 32px); font-size: clamp(14px, 1.25vw, 18px); }
   .top { flex: 1 1 auto; display: flex; }
-  .photo { position: relative; overflow: hidden; flex: 0 0 calc(var(--col) - 38px); min-height: clamp(300px, 36vw, 640px); margin: 28px 38px 0 var(--side); .cover img { object-position: 30% 60%; } }
-  .lines { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 110px 32px 0 0; > * + *:not(.sk) { margin-top: 26px; } }
-  .lead { max-width: 9.6em; font-weight: 700; font-size: clamp(36px, 3.75vw, 58px); line-height: 1.1; letter-spacing: -.03em; span { white-space: nowrap; } }
-  .word { letter-spacing: inherit; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; transition: color .2s; &:hover { color: var(--yellow); } }
+  .photo { position: absolute; inset: 0 0 0 var(--edge); overflow: hidden; .cover img { object-position: 50% 35%; filter: none; } .layer { padding-bottom: 15vw; } }
+  .lines { width: calc(var(--edge) - 24px); display: flex; flex-direction: column; justify-content: flex-end; padding: 110px 0 0 var(--side); > * + *:not(.sk) { margin-top: 26px; } }
+  .lead { max-width: 9.6em; font-weight: 700; font-size: clamp(36px, 4.5vw, 108px); line-height: 1.08; letter-spacing: -.03em; span { white-space: nowrap; } }
+  .word {
+    position: relative; letter-spacing: inherit; white-space: nowrap; transition: color .25s; &:hover, &[aria-pressed='true'] { color: var(--yellow); }
+    &::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.02em; height: 4px; background: currentColor; }
+  }
   .line { font-size: 20px; min-height: 2.9em; max-width: 24em; text-wrap: pretty; }
-  .name { @include display; font-size: 12.1vw; line-height: .96; white-space: nowrap; padding: 34px var(--side) 40px; span { display: block; margin-left: -.045em; } }
+  .name {
+    @include display; position: relative; font-size: 12.1vw; line-height: .96; white-space: nowrap; padding: 34px var(--side) 40px; pointer-events: none;
+    > span { display: inline-block; &:first-child { margin-left: -.045em; } }
+    .over { color: var(--yellow); transition: color .35s ease; }
+  }
+  .photo:has(.layer.on) ~ .name .over, .top:has(.layer.on) ~ .name .over { color: var(--ink); }
+  // short laptop screens: everything still fits without scrolling
+  @media (min-width: 821px) and (max-height: 760px) {
+    .lines { padding-top: 80px; > * + *:not(.sk) { margin-top: 14px; } }
+    .lead { font-size: min(4.5vw, 7.6svh); }
+    .name { padding-top: 20px; padding-bottom: 22px; }
+  }
   @media #{$phone} {
-    .top { flex-direction: column-reverse; justify-content: flex-end; }
-    .photo { flex: 1 0 300px; min-height: 300px; margin: 0; .cover img { object-position: 50% 60%; } }
-    .lines { flex: none; padding: 28px 20px 32px; }
+    .top { flex-direction: column; }
+    .photo { position: relative; inset: auto; order: 1; width: 100%; aspect-ratio: 3 / 4; .layer { padding-bottom: 0; } }
+    .lines { width: auto; padding: 28px 20px 32px; }
     .lead { @include display; max-width: none; font-size: 12.2vw; line-height: 1.04; }
     .name { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
   }
 }
+
+// The hero arrives once: the photo opens, the name rises, the lines under the words are drawn.
+@media (prefers-reduced-motion: no-preference) {
+  .home.arrive {
+    .photo { animation: open 1s cubic-bezier(.2, .7, .1, 1) both; }
+    .photo > .img img { animation: settle 1.5s cubic-bezier(.2, .7, .1, 1) both; }
+    .name > span { animation: rise .9s cubic-bezier(.2, .7, .1, 1) .15s both; &.over { animation-delay: .27s; } }
+    .lead, .line, .actions { animation: rise-in .7s ease-out .35s both; }
+    .line { animation-delay: .45s; }
+    .actions { animation-delay: .55s; }
+    .word::after { transform-origin: left; animation: draw .6s cubic-bezier(.2, .7, .1, 1) .9s both; }
+  }
+}
+@keyframes open { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes settle { from { transform: scale(1.06); } to { transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(.28em); } to { opacity: 1; transform: none; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: none; } }
 .work {
   padding-top: clamp(80px, 10vw, 144px); scroll-margin-top: 0;
   > .big { margin-bottom: clamp(36px, 4.4vw, 64px); }

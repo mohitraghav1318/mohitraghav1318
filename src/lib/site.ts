@@ -21,7 +21,7 @@ export const pages = [
 ];
 
 export const photos = {
-  train: { src: '/images/me/train.webp', w: 1080, h: 813 },
+  hero: { src: '/images/me/mohit.webp', w: 780, h: 1040 },
   laptop: { src: '/images/me/laptop.webp', w: 1407, h: 938 },
   portrait: { src: '/images/me/portrait.webp', w: 704, h: 938 },
 };

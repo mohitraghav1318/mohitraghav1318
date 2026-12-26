@@ -15,6 +15,7 @@ const csp = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  images: { qualities: [75, 95] },
   experimental: { serverActions: { bodySizeLimit: '4.3mb' } },
   async headers() {
     return [{

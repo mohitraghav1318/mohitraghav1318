@@ -11,6 +11,7 @@ export type HeroWord = { word: string; line: string; img: Picture; ground: strin
 export function Hero({ words }: { words: [HeroWord, HeroWord, HeroWord] }) {
   const [on, setOn] = useState(-1);
   const shown = words[on];
+  const [first, last] = site.name.split(' ');
   const word = (i: number) => {
     const w = words[i];
     if (!('img' in w)) return w.word;
@@ -19,14 +20,14 @@ export function Hero({ words }: { words: [HeroWord, HeroWord, HeroWord] }) {
     );
   };
   return (
-    <header className="home">
+    <header className="home arrive">
       <Nav />
       <div className="top">
         <div className="photo">
-          <Img pic={photos.train} alt="Mohit on a train, wearing headphones and looking out of the window" sizes="(max-width: 820px) 100vw, 43vw" cover eager />
+          <Img pic={photos.hero} alt="Mohit sitting in a café in a grey sweatshirt, looking to the side" sizes="(max-width: 820px) 100vw, 56vw" cover eager sharp />
           {words.map((w, i) => 'img' in w && (
             <div key={w.word} className={on === i ? 'layer on' : 'layer'} aria-hidden="true" style={{ background: w.ground }}>
-              <span className="paper"><Img pic={w.img} alt="" sizes="(max-width: 820px) 84vw, 36vw" soon /></span>
+              <span className="paper"><Img pic={w.img} alt="" sizes="(max-width: 820px) 84vw, 48vw" soon /></span>
             </div>
           ))}
         </div>
@@ -39,7 +40,7 @@ export function Hero({ words }: { words: [HeroWord, HeroWord, HeroWord] }) {
           </div>
         </div>
       </div>
-      <h1 className="name"><span>{site.name}</span></h1>
+      <h1 className="name"><span>{first}</span> <span className="over">{last}</span></h1>
     </header>
   );
 }
