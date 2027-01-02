@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
+import { anton, figtree } from '@/lib/fonts';
 import { site } from '@/lib/site';
 import '@/styles/globals.scss';
 
@@ -17,11 +18,11 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', creator: `@${site.handle}` },
   verification: { google: 'v55UdH4n8GzkR_Hyt0acJtvK2QyvfG_4gdwk3dwMNCo' },
 };
-export const viewport: Viewport = { themeColor: '#0B3F3B' };
+export const viewport: Viewport = { themeColor: '#F6F0E6' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${text.variable}`}>
+    <html lang="en-IN" className={`${display.variable} ${text.variable} ${anton.variable} ${figtree.variable}`}>
       <body>{children}</body>
     </html>
   );

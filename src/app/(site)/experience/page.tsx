@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Footer } from '@/components/Footer';
-import { Img } from '@/components/Img';
 import { Intro, PageHead } from '@/components/PageHead';
 import { getContent } from '@/lib/content';
 import { timeline, when } from '@/lib/dates';
@@ -37,8 +36,7 @@ export default async function Experience() {
           {all.filter((r) => !r.study).map((r) => (
             <article key={r.id} id={r.slug} className="item split">
               <div className={r.ground === GREEN ? 'frame dark' : 'frame'} style={{ background: r.ground, color: r.ground === GREEN ? '#F5F5F5' : '#0B302D' }}>
-                {r.img ? <span className="paper poster lift"><Img pic={r.img} alt={`${r.name} poster of Mohit Raghav`} sizes="400px" /></span>
-                  : <p className="mid figure lift"><span>{r.num || r.short || r.name}</span>{r.num && r.numLabel}</p>}
+                <p className="mid figure lift"><span>{r.num || r.short || r.name}</span>{r.num && r.numLabel}</p>
               </div>
               <div>
                 <h2 className="big pname">{r.name}</h2>

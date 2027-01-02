@@ -21,7 +21,7 @@ const Label = () => <p className="sr" role="status">Loading</p>;
 export function HomeSkeleton() {
   return (
     <div className="page"><Label />
-      <header className="home"><Nav at="/" /><div className="top"><div className="photo"><Sk h="100%" on="green" /></div><div className="lines"><Sk w="80%" h={48} on="green" /><Sk w="70%" h={48} mt={14} on="green" /><Sk w="40%" h={24} mt={28} on="green" /><Sk w="150px" h={56} mt={40} on="green" /></div></div><p className="name"><span>Mohit Raghav</span></p></header>
+      <header className="home"><div className="top"><p className="who">Mohit Raghav</p><Nav at="/" /></div><div className="intro-text"><Sk w="55%" h="clamp(56px, 9vw, 120px)" /><Sk w="70%" h="clamp(56px, 9vw, 120px)" mt={16} /><Sk w="45%" h={60} mt={28} /><Sk h={300} mt={56} /></div></header>
     </div>
   );
 }
