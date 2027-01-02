@@ -33,7 +33,7 @@ export default async function Projects() {
         <Nav />
         <div className="phead">
           <h1 aria-label="Projects">
-            <span className="slot">{[...'Projects'].map((c, i) => <span key={i} className="letter" aria-hidden="true" style={{ animationDelay: `${1.75 + i * 0.05}s` }}>{c}</span>)}</span>
+            {[...'Projects'].map((c, i) => <span key={i} className="letter" aria-hidden="true" style={{ animationDelay: `${1.75 + i * 0.05}s` }}>{c}</span>)}
           </h1>
           <p className="late">Things I have built for clients, for my college and for myself.</p>
         </div>

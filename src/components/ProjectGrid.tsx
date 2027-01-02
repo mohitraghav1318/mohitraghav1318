@@ -1,17 +1,17 @@
 'use client';
-import { useState } from 'react';
-import { GROUPS, list, type Project } from '@/lib/schema';
+import { useState, type CSSProperties } from 'react';
+import { list, type Project } from '@/lib/schema';
 import { Go } from './Go';
 import { Img } from './Img';
 
 // Technologies worth filtering by. Only the ones a project uses are shown, most used first.
 const MAIN = ['React', 'Node.js', 'Firebase', 'MongoDB', 'Next.js', 'Python', 'TypeScript', 'Django', 'PostgreSQL', 'Supabase'];
 
-function Card({ p, feature }: { p: Project; feature?: boolean }) {
+function Card({ p, i }: { p: Project; i: number }) {
   return (
-    <article className={feature ? 'pcard feature' : 'pcard'}>
+    <article className="pcard" style={{ '--k': i } as CSSProperties}>
       <Go href={`/projects/${p.slug}`} className="shot" tabIndex={-1} aria-hidden="true">
-        {p.img ? <Img pic={p.img} alt="" sizes={feature ? '(max-width: 900px) 92vw, 60vw' : '(max-width: 900px) 92vw, 46vw'} cover position="left top" eager={feature} /> : <span className="noshot">{p.name}</span>}
+        {p.img ? <Img pic={p.img} alt="" sizes="(max-width: 800px) 92vw, 56vw" cover position="left top" eager={i === 0} /> : <span className="noshot">{p.name}</span>}
         <span className="arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8"><path d="M6 18 18 6M8 6h10v10" /></svg></span>
       </Go>
       <div className="ptext">
@@ -34,8 +34,8 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
   const uses = (p: Project, t: string) => list(p.stack).includes(t);
   const count = (t: string) => projects.filter((p) => uses(p, t)).length;
   const filters = ['All', ...MAIN.filter((t) => count(t) > 0).sort((a, b) => count(b) - count(a))];
-  const [first, ...rest] = projects.filter((p) => use === 'All' || uses(p, use));
-  const n = first ? rest.length + 1 : 0;
+  const shown = projects.filter((p) => use === 'All' || uses(p, use));
+  const n = shown.length;
   return (
     <section aria-label="All projects" className={`plist${turn ? (turn % 2 ? ' wave-a' : ' wave-b') : ''}`}>
       <div className="chips late">
@@ -44,13 +44,8 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
         </div>
         <p aria-live="polite">{n} {n === 1 ? 'project' : 'projects'}</p>
       </div>
-      {first && <Card key={first.id} p={first} feature />}
-      {GROUPS.map((name) => ({ name, items: rest.filter((p) => p.group === name) })).filter((g) => g.items.length > 0).map((g) => (
-        <section key={g.name} aria-labelledby={g.name} className="pgroup">
-          <h2 id={g.name}>{g.name === 'Society' ? 'College society' : g.name}</h2>
-          <div className="pgrid">{g.items.map((p) => <Card key={p.id} p={p} />)}</div>
-        </section>
-      ))}
+      {/* each card sticks a little lower than the last, so they pile up while scrolling */}
+      <div className="pile">{shown.map((p, i) => <Card key={p.id} p={p} i={i} />)}</div>
     </section>
   );
 }
