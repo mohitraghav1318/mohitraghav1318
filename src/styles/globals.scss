@@ -309,7 +309,11 @@ html:has(.below) { background: var(--brown); }
   }
   .reply { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 32px; padding: clamp(24px, 3vw, 44px); border: 3px solid var(--cream); p { flex: 1 1 420px; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.4; font-weight: 700; } }
   .reply .cta { border-color: var(--orange); &:hover { box-shadow: 6px 6px 0 var(--cream); } }
-  .smoke { display: block; width: 100%; height: 23vw; font-family: var(--font-anton), var(--display); touch-action: pan-y; cursor: crosshair; }
+  .lamps { container-type: inline-size; margin: 0 clamp(20px, 4.5vw, 64px); }
+  .lamps > div { font-family: var(--font-anton), var(--display); font-size: 18cqw; line-height: 1.25; white-space: nowrap; text-align: center; touch-action: pan-y; user-select: none; cursor: crosshair; }
+  .lamps span { display: inline-block; color: #36373d; transition: color .9s, transform .9s; }
+  .lamps span.near { color: #8a5a2c; transition-duration: .15s; }
+  .lamps span.on { color: var(--orange); transform: translateY(-.06em); transition-duration: .1s; }
   .foot-row {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin: 0 clamp(20px, 4.5vw, 64px); padding: 24px 0 32px; border-top: 3px solid var(--cream); font-size: 19px; font-weight: 800;
     > div { display: flex; flex-wrap: wrap; gap: 32px; }

@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { site } from '@/lib/site';
-import { SmokeName } from './SmokeName';
+import { LampName } from './LampName';
 
 const reasons = [
   { label: 'I have a job', subject: 'A job opening', text: 'Tell me about the role and your team. I will reply with my resume and the work that fits it.' },
@@ -27,7 +27,7 @@ export function Footer({ short = false }: { short?: boolean }) {
           </div>
         </div>
       )}
-      <SmokeName name={site.name} />
+      <LampName name={site.name} />
       <div className="foot-row">
         <div>{site.profiles.map((p) => <a key={p.name} href={p.href}>{p.name}</a>)}</div>
         <span>{site.place}</span>
