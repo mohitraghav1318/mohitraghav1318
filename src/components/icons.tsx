@@ -5,10 +5,3 @@ export function MenuIcon({ open }: { open: boolean }) {
     </svg>
   );
 }
-export function ToggleIcon({ open }: { open: boolean }) {
-  return (
-    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="3">
-      <path d={open ? 'M3 13 H23' : 'M3 13 H23 M13 3 V23'} />
-    </svg>
-  );
-}

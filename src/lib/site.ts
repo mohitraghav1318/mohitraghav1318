@@ -19,9 +19,3 @@ export const pages = [
   { name: 'Experience', href: '/experience' },
   { name: 'Contact', href: '/contact' },
 ];
-
-export const photos = {
-  hero: { src: '/images/me/mohit.webp', w: 780, h: 1040 },
-  laptop: { src: '/images/me/laptop.webp', w: 1407, h: 938 },
-  portrait: { src: '/images/me/portrait.webp', w: 704, h: 938 },
-};

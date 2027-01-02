@@ -5,12 +5,12 @@ import { Nav } from './Nav';
 export function Sk({ w = '100%', h = 20, mt = 0, on = 'light' }: { w?: string; h?: number | string; mt?: number; on?: 'light' | 'green' }) {
   return <span className={`sk ${on}`} style={{ width: w, height: h, marginTop: mt }} />;
 }
-function Head({ title, intro }: { title?: string; intro?: boolean }) {
-  const at = title ? `/${title.toLowerCase()}` : '/projects/next';
+function Head({ title, intro }: { title: string; intro?: boolean }) {
+  const at = `/${title.toLowerCase()}`;
   return (
     <header className="head">
       <Nav at={at} />
-      <p className="wrap title" style={{ '--phone': `${title === 'Experience' ? 14 : title === 'Skills' ? 23 : 17}vw` } as CSSProperties}>{title ? <span>{title}</span> : <Sk w="58%" h="10vw" on="green" />}</p>
+      <p className="wrap title" style={{ '--phone': `${title === 'Experience' ? 14 : title === 'Skills' ? 23 : 17}vw` } as CSSProperties}><span>{title}</span></p>
       {intro && <div className="wrap split intro"><div className="gap" /><div><Sk w="92%" h={26} on="green" /><Sk w="60%" h={26} mt={14} on="green" /></div></div>}
     </header>
   );
@@ -21,7 +21,7 @@ const Label = () => <p className="sr" role="status">Loading</p>;
 export function HomeSkeleton() {
   return (
     <div className="page"><Label />
-      <header className="home"><Nav at="/" /><div className="top"><div className="photo"><Sk h="100%" on="green" /></div><div className="lines"><Sk w="80%" h={48} on="green" /><Sk w="70%" h={48} mt={14} on="green" /><Sk w="40%" h={24} mt={28} on="green" /><Sk w="150px" h={56} mt={40} on="green" /></div></div><p className="name"><span>Mohit Raghav</span></p></header>
+      <header className="home"><div className="top"><p className="who">Mohit Raghav</p><Nav at="/" /></div><div className="intro-text"><Sk w="55%" h="clamp(56px, 9vw, 120px)" /><Sk w="70%" h="clamp(56px, 9vw, 120px)" mt={16} /><Sk w="45%" h={60} mt={28} /><Sk h={300} mt={56} /></div></header>
     </div>
   );
 }
@@ -35,8 +35,9 @@ export function ProjectsSkeleton() {
 }
 export function CaseSkeleton() {
   return (
-    <div className="page"><Label /><Head intro />
-      <main><section className="wrap shots"><Sk h="clamp(240px, 52vw, 860px)" /></section></main>
+    <div className="page"><Label />
+      <header className="head"><Nav at="/projects/next" /></header>
+      <main className="study"><div className="wrap opening"><div className="telling"><Sk w="70%" h="9vw" /><Sk h={26} /><Sk w="80%" h={26} /></div><Sk h="clamp(240px, 32vw, 520px)" /></div></main>
     </div>
   );
 }

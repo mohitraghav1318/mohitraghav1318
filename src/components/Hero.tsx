@@ -1,46 +1,74 @@
 'use client';
-import { useState } from 'react';
-import type { Picture } from '@/lib/schema';
-import { photos, site } from '@/lib/site';
+import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import type { Project } from '@/lib/schema';
+import { site } from '@/lib/site';
+import { Go } from './Go';
 import { Img } from './Img';
 import { Nav } from './Nav';
 
-export type HeroWord = { word: string; line: string; img: Picture; ground: string } | { word: string };
-
-// Pointing at "backends", "interfaces" or "AI tools" swaps the photo for the work behind it.
-export function Hero({ words }: { words: [HeroWord, HeroWord, HeroWord] }) {
-  const [on, setOn] = useState(-1);
-  const shown = words[on];
-  const [first, last] = site.name.split(' ');
-  const word = (i: number) => {
-    const w = words[i];
-    if (!('img' in w)) return w.word;
-    return (
-      <button type="button" className="word" aria-pressed={on === i} onMouseEnter={() => setOn(i)} onMouseLeave={() => setOn(-1)} onFocus={() => setOn(i)} onBlur={() => setOn(-1)} onClick={() => setOn(i)}>{w.word}</button>
-    );
-  };
+// The projects are dealt out as a hand of cards; picking one opens it over the page.
+export function Hero({ projects }: { projects: Project[] }) {
+  const [at, setAt] = useState(0);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const cur = projects[at];
+  const step = (n: number) => setAt((i) => (i + n + projects.length) % projects.length);
+  const open = (i: number) => { setAt(i); dialog.current?.showModal(); };
+  const keys = (e: KeyboardEvent) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); };
   return (
-    <header className="home arrive">
-      <Nav />
+    <header className="home">
       <div className="top">
-        <div className="photo">
-          <Img pic={photos.hero} alt="Mohit sitting in a café in a grey sweatshirt, looking to the side" sizes="(max-width: 820px) 100vw, 56vw" cover eager sharp />
-          {words.map((w, i) => 'img' in w && (
-            <div key={w.word} className={on === i ? 'layer on' : 'layer'} aria-hidden="true" style={{ background: w.ground }}>
-              <span className="paper"><Img pic={w.img} alt="" sizes="(max-width: 820px) 84vw, 48vw" soon /></span>
-            </div>
-          ))}
-        </div>
-        <div className="lines">
-          <p className="lead">I build {word(0)}, {word(1)} and <span>{word(2)}.</span></p>
-          <p className="line" aria-live="polite">{shown && 'line' in shown ? shown.line : 'Pick a word to see the work behind it.'}</p>
-          <div className="actions">
-            <a href="#projects" className="solid">See my work</a>
-            <a href={`mailto:${site.email}`}>Email me</a>
+        <Go href="/" className="who">{site.name}</Go>
+        <Nav />
+      </div>
+      <div className="intro-text">
+        <h1 aria-label="Hi, I'm Mohit. I build websites, software and AI tools.">
+          <span className="greet" aria-hidden="true">Hi, I&apos;m Mohit.</span>
+          <span className="greet" aria-hidden="true">I build <span className="slot"><span className="roll"><span>websites</span><span>software</span><span>AI tools</span><span>websites</span></span></span></span>
+        </h1>
+        <div className="under">
+          <p>A full-stack developer from Meerut, studying AI and ML at MIET and interning at Bexra. Open to jobs, internships and client projects.</p>
+          <div className="ctas">
+            <Go href="/contact" className="cta fill">Get in touch</Go>
+            <a href="#projects" className="cta">See my work</a>
           </div>
         </div>
       </div>
-      <h1 className="name"><span>{first}</span> <span className="over">{last}</span></h1>
+      {cur && (
+        <>
+          <ul className="fan">
+            {projects.map((p, i) => {
+              const o = i - (projects.length - 1) / 2;
+              return (
+                <li key={p.id} style={{ '--o': o, '--r': `${o * 5}deg`, '--y': `${Math.round(o * o * 7)}px`, '--d': `${0.5 + i * 0.08}s`, zIndex: i + 1 } as CSSProperties}>
+                  <button type="button" onClick={() => open(i)} aria-label={`Open ${p.name}`} aria-haspopup="dialog">
+                    <span className="pic">{p.img && <Img pic={p.img} alt="" sizes="340px" cover soon position="left top" />}<span className="blurb">{p.text}</span></span>
+                    <b>{p.name}</b>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="hint">Pick a card to open the project.</p>
+          <dialog ref={dialog} className="popup" aria-label={cur.name} onKeyDown={keys}>
+            <div className="popup-head">
+              <h2>{cur.name}</h2>
+              <form method="dialog"><button className="x">Close</button></form>
+            </div>
+            <div className="shot">{cur.img && <Img key={cur.id} pic={cur.img} alt={`${cur.name} screenshot`} sizes="(max-width: 960px) 100vw, 920px" cover position="left top" />}</div>
+            <div className="popup-body">
+              <p>{cur.overview}</p>
+              <p className="stack"><strong>Built with:</strong> {cur.stack}</p>
+              <div className="popup-foot">
+                {cur.live ? <a className="cta fill" href={cur.live} target="_blank" rel="noopener noreferrer">Visit the live site</a> : <span />}
+                <div className="ctas">
+                  <button type="button" className="cta" onClick={() => step(-1)}>Previous project</button>
+                  <button type="button" className="cta" onClick={() => step(1)}>Next project</button>
+                </div>
+              </div>
+            </div>
+          </dialog>
+        </>
+      )}
     </header>
   );
 }
