@@ -5,12 +5,12 @@ import { Nav } from './Nav';
 export function Sk({ w = '100%', h = 20, mt = 0, on = 'light' }: { w?: string; h?: number | string; mt?: number; on?: 'light' | 'green' }) {
   return <span className={`sk ${on}`} style={{ width: w, height: h, marginTop: mt }} />;
 }
-function Head({ title, intro }: { title?: string; intro?: boolean }) {
-  const at = title ? `/${title.toLowerCase()}` : '/projects/next';
+function Head({ title, intro }: { title: string; intro?: boolean }) {
+  const at = `/${title.toLowerCase()}`;
   return (
     <header className="head">
       <Nav at={at} />
-      <p className="wrap title" style={{ '--phone': `${title === 'Experience' ? 14 : title === 'Skills' ? 23 : 17}vw` } as CSSProperties}>{title ? <span>{title}</span> : <Sk w="58%" h="10vw" on="green" />}</p>
+      <p className="wrap title" style={{ '--phone': `${title === 'Experience' ? 14 : title === 'Skills' ? 23 : 17}vw` } as CSSProperties}><span>{title}</span></p>
       {intro && <div className="wrap split intro"><div className="gap" /><div><Sk w="92%" h={26} on="green" /><Sk w="60%" h={26} mt={14} on="green" /></div></div>}
     </header>
   );
@@ -35,8 +35,9 @@ export function ProjectsSkeleton() {
 }
 export function CaseSkeleton() {
   return (
-    <div className="page"><Label /><Head intro />
-      <main><section className="wrap shots"><Sk h="clamp(240px, 52vw, 860px)" /></section></main>
+    <div className="page"><Label />
+      <header className="head"><Nav at="/projects/next" /></header>
+      <main className="study"><div className="wrap opening"><div className="telling"><Sk w="70%" h="9vw" /><Sk h={26} /><Sk w="80%" h={26} /></div><Sk h="clamp(240px, 32vw, 520px)" /></div></main>
     </div>
   );
 }
